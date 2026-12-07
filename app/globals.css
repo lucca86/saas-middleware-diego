@@ -136,9 +136,9 @@
 }
 
 @theme inline {
-  /* Fonts — set via next/font in layout.tsx */
-  --font-sans: var(--font-inter), "Inter Fallback", system-ui, sans-serif;
-  --font-display: var(--font-manrope), "Manrope Fallback", system-ui, sans-serif;
+  /* System font stacks avoid build-time downloads from Google Fonts. */
+  --font-sans: Arial, Helvetica, system-ui, sans-serif;
+  --font-display: Arial, Helvetica, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Color aliases for Tailwind utilities (bg-background, text-foreground, etc.) */
