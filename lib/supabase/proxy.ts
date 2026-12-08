@@ -128,7 +128,16 @@ export async function updateSession(request: NextRequest) {
   }
 
   // Authenticated user landing on /auth/* -> send to tenant selector
-  if (user && pathname.startsWith("/auth") && !pathname.startsWith("/auth/callback") && !isAuthedNoTenantRoute) {
+  const isPasswordRecoveryRoute =
+    pathname === "/auth/forgot-password" || pathname === "/auth/reset-password"
+
+  if (
+    user &&
+    pathname.startsWith("/auth") &&
+    !pathname.startsWith("/auth/callback") &&
+    !isPasswordRecoveryRoute &&
+    !isAuthedNoTenantRoute
+  ) {
     const url = request.nextUrl.clone()
     url.pathname = "/select-tenant"
     return redirectWithCookies(url)

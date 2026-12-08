@@ -6,9 +6,9 @@ import { createClient } from "@/lib/supabase/server"
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string }>
+  searchParams: Promise<{ next?: string; passwordUpdated?: string }>
 }) {
-  const { next } = await searchParams
+  const { next, passwordUpdated } = await searchParams
 
   // If the user is already authenticated, skip the form. Otherwise it
   // looks like "nothing happens" because the dispatcher silently bounces
@@ -34,6 +34,11 @@ export default async function LoginPage({
       </div>
 
       <div className="rounded-lg border border-border/60 bg-card p-6 shadow-signal">
+        {passwordUpdated === "1" ? (
+          <p role="status" className="mb-5 rounded-md border border-success/30 bg-success/10 px-3 py-2 text-sm text-success">
+            Tu contraseña se actualizó. Ya podés iniciar sesión.
+          </p>
+        ) : null}
         <LoginForm next={next} />
       </div>
 
