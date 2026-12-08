@@ -9,7 +9,7 @@ interface SignalLogoProps {
 /**
  * SignalCore wordmark. Matches the cyan/gradient treatment in the mockups.
  */
-export function SignalLogo({ className, tagline = "Middleware Engine", size = "md" }: SignalLogoProps) {
+export function SignalLogo({ className, tagline = "Tus tiendas centralizadas", size = "md" }: SignalLogoProps) {
   const sizes = {
     sm: { title: "text-base", tagline: "text-[10px]" },
     md: { title: "text-xl", tagline: "text-[11px]" },
@@ -29,7 +29,7 @@ export function SignalLogo({ className, tagline = "Middleware Engine", size = "m
       {tagline ? (
         <span
           className={cn(
-            "font-sans uppercase tracking-[0.18em] text-muted-foreground",
+            "font-sans tracking-normal text-muted-foreground",
             sizes[size].tagline,
           )}
         >

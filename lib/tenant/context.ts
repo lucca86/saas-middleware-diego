@@ -2,7 +2,7 @@ import "server-only"
 import { cache } from "react"
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
-import { getCurrentUser } from "@/lib/auth/current-user"
+import { getCurrentUser, getIsPlatformAdmin } from "@/lib/auth/current-user"
 
 export type TenantRole = "owner" | "admin" | "operator" | "viewer"
 
@@ -52,6 +52,11 @@ export const requireTenant = cache(async (slug: string): Promise<TenantContext> 
     redirect(`/select-tenant?denied=1`)
   }
 
+  const accessibleTenants = await listUserTenants()
+  if (!accessibleTenants.some((accessibleTenant) => accessibleTenant.slug === slug)) {
+    redirect(`/select-tenant?denied=1`)
+  }
+
   const t = Array.isArray(data.tenants) ? data.tenants[0] : data.tenants
 
   return {
@@ -69,8 +74,8 @@ export const requireTenant = cache(async (slug: string): Promise<TenantContext> 
 })
 
 /**
- * List all tenants the current user is a member of. Used by /select-tenant
- * and the tenant switcher popover.
+ * List tenant spaces accessible to the current user. Users without an admin
+ * role are limited to their most recently assigned space.
  */
 export const listUserTenants = cache(async () => {
   const user = await getCurrentUser()
@@ -83,13 +88,18 @@ export const listUserTenants = cache(async () => {
     .eq("user_id", user.id)
     .order("created_at", { ascending: false })
 
-  return (data ?? []).map((m) => {
+  const tenants = (data ?? []).map((m) => {
     const tenant = Array.isArray(m.tenant) ? m.tenant[0] : m.tenant
     return {
       ...tenant,
       role: m.role as TenantRole,
     }
   })
+
+  const canViewMultipleTenants =
+    tenants.some((tenant) => tenant.role === "admin") || (await getIsPlatformAdmin())
+
+  return canViewMultipleTenants ? tenants : tenants.slice(0, 1)
 })
 
 export const getCurrentUserProfile = cache(async () => {

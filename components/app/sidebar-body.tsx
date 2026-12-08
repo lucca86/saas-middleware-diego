@@ -69,11 +69,27 @@ export function SidebarBody({
   return (
     <>
       <div className="px-6 pb-4 pt-6">
-        <SignalLogo size="md" tagline="High-Fidelity Signal" />
+        <SignalLogo size="md" />
       </div>
 
       <div className="mx-3 mb-4">
-        <TenantSwitcher current={current} tenants={tenants} />
+        {tenants.length > 1 ? (
+          <TenantSwitcher current={current} tenants={tenants} />
+        ) : (
+          <div className="flex items-center gap-3 rounded-md border border-sidebar-border bg-sidebar-accent/40 px-3 py-2">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-primary/10 font-display text-xs font-extrabold text-primary">
+              {current.name.slice(0, 2).toUpperCase()}
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-display text-sm font-bold tracking-tight text-sidebar-foreground">
+                {current.name}
+              </p>
+              <p className="truncate font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                {current.role} · {current.plan}
+              </p>
+            </div>
+          </div>
+        )}
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3" aria-label="Navegación principal">
